@@ -1,0 +1,116 @@
+---
+import { config } from '../../site.config';
+import { asset } from '../utils/asset';
+---
+
+<section id="lets-meet" class="py-24 px-5 max-w-4xl mx-auto">
+
+  <!-- Section label -->
+  <p class="font-mono text-accent text-sm tracking-widest mb-3 reveal">// let's meet</p>
+  <h2 class="font-display text-4xl sm:text-5xl text-text-primary mb-12 reveal">Pick your vibe</h2>
+
+  <!--
+    Mobile  : horizontal snap carousel, one card at a time
+    Desktop : 2×2 CSS grid
+  -->
+  <div
+    id="dates-carousel"
+    class="flex overflow-x-auto snap-x snap-mandatory gap-5 scroll-hide pb-2
+           md:grid md:grid-cols-2 md:overflow-visible md:pb-0"
+  >
+    {config.dates.map((date) => (
+      <div class="snap-center flex-shrink-0 w-[82vw] sm:w-[65vw] md:w-auto reveal">
+        <div
+          class="relative rounded-2xl overflow-hidden h-72 sm:h-80 bg-bg-secondary group"
+        >
+          <!-- Date background image -->
+          <img
+            src={asset(date.image)}
+            alt={date.title}
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+
+          <!-- Overlay -->
+          <div
+            class="absolute inset-0 pointer-events-none"
+            style="background: linear-gradient(to top, rgba(26,22,18,0.96) 0%, rgba(26,22,18,0.55) 55%, rgba(26,22,18,0.10) 100%)"
+          ></div>
+
+          <!-- Content -->
+          <div class="absolute bottom-0 left-0 right-0 p-6">
+            <p class="text-2xl mb-1 leading-none">{date.emoji}</p>
+            <h3 class="font-display text-xl text-text-primary mb-2 leading-tight">{date.title}</h3>
+            <p class="font-body text-xs text-text-secondary leading-relaxed mb-4">{date.description}</p>
+            <button
+              class="date-cta font-body text-xs font-semibold text-bg-primary bg-accent px-5 py-2.5 rounded-full
+                     hover:brightness-110 active:scale-95 transition-all min-h-[44px]"
+              data-date-id={date.id}
+            >
+              Je suis partante →
+            </button>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Pagination dots — visible only on mobile -->
+  <div class="flex justify-center gap-2.5 mt-6 md:hidden" id="dates-dots" aria-hidden="true">
+    {config.dates.map((_, i) => (
+      <button
+        class={`w-2 h-2 rounded-full transition-colors duration-300 ${i === 0 ? 'bg-accent' : 'bg-text-secondary opacity-30'}`}
+        data-index={String(i)}
+        tabindex="-1"
+      />
+    ))}
+  </div>
+</section>
+
+<script>
+  // ── Pagination dots sync ──────────────────────────────────────────
+  const datesCarousel = document.getElementById('dates-carousel') as HTMLElement | null;
+  const dots = document.querySelectorAll<HTMLElement>('#dates-dots button');
+
+  function activateDot(index: number) {
+    dots.forEach((dot, i) => {
+      const active = i === index;
+      dot.classList.toggle('bg-accent', active);
+      dot.classList.toggle('opacity-100', active);
+      dot.classList.toggle('bg-text-secondary', !active);
+      dot.classList.toggle('opacity-30', !active);
+    });
+  }
+
+  datesCarousel?.addEventListener('scroll', () => {
+    if (!datesCarousel) return;
+    // Each card is ~82vw wide; round to nearest index
+    const cardWidth = datesCarousel.offsetWidth * 0.82;
+    const index = Math.round(datesCarousel.scrollLeft / cardWidth);
+    activateDot(index);
+  });
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      if (!datesCarousel) return;
+      const cardWidth = datesCarousel.offsetWidth * 0.82;
+      datesCarousel.scrollTo({ left: i * cardWidth, behavior: 'smooth' });
+    });
+  });
+
+  // ── Date CTA → pre-select radio + scroll to form ─────────────────
+  document.querySelectorAll<HTMLButtonElement>('.date-cta').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.dateId;
+      if (id) {
+        const radio = document.querySelector<HTMLInputElement>(`input[name="date-choice"][value="${id}"]`);
+        if (radio) {
+          radio.checked = true;
+          // Trigger change event so styled peer updates
+          radio.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+      document.getElementById('book-a-date')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>

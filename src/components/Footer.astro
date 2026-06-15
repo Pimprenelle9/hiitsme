@@ -1,0 +1,12 @@
+---
+import { config } from '../../site.config';
+const year = new Date().getFullYear();
+---
+
+<footer class="py-12 px-5 border-t border-text-secondary/10 text-center">
+  <p class="font-body text-xs text-text-secondary">
+    © {config.name} — {year}
+    <span class="mx-3 opacity-20">|</span>
+    <span class="italic">Made with too much coffee ☕</span>
+  </p>
+</footer>

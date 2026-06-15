@@ -1,0 +1,180 @@
+---
+import { config } from '../../site.config';
+import { asset } from '../utils/asset';
+import { getLetterboxdFilms, renderStars } from '../utils/letterboxd';
+
+const films = await getLetterboxdFilms();
+---
+
+<section id="about" class="py-24 px-5 max-w-4xl mx-auto">
+
+  <!-- Section label -->
+  <p class="font-mono text-accent text-sm tracking-widest mb-16 reveal">// about</p>
+
+  <div class="space-y-24">
+
+    <!-- ── 1. Cuisine ────────────────────────────────────────── -->
+    <div class="reveal">
+      <h2 class="font-display text-3xl sm:text-4xl text-text-primary mb-1">La table</h2>
+      <p class="font-body text-sm text-text-secondary italic leading-relaxed mb-8 max-w-md">
+        "Entre une carbonara comme à Rome et une pecan pie comme dans le Tennessee,
+        je ne me suis jamais vraiment décidé. Alors je fais les deux."
+      </p>
+
+      <!-- Carousel -->
+      <div class="relative">
+        <div
+          id="cuisine-carousel"
+          class="flex overflow-x-auto snap-x snap-mandatory gap-4 scroll-hide pb-1"
+          role="region"
+          aria-label="Photos de cuisine"
+        >
+          {config.cuisine.images.map((img, i) => (
+            <div class="snap-center flex-shrink-0 w-60 h-60 sm:w-72 sm:h-72 rounded-2xl overflow-hidden bg-bg-secondary">
+              <img
+                src={asset(img)}
+                alt={`Plat cuisiné ${i + 1}`}
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          ))}
+        </div>
+
+        <!-- Desktop arrows (hidden on mobile) -->
+        <button
+          id="cuisine-prev"
+          aria-label="Photo précédente"
+          class="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-5 w-10 h-10 items-center justify-center rounded-full bg-bg-secondary border border-accent/30 text-accent hover:border-accent transition-colors z-10"
+        >←</button>
+        <button
+          id="cuisine-next"
+          aria-label="Photo suivante"
+          class="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-5 w-10 h-10 items-center justify-center rounded-full bg-bg-secondary border border-accent/30 text-accent hover:border-accent transition-colors z-10"
+        >→</button>
+      </div>
+    </div>
+
+    <!-- ── 2. Musique ─────────────────────────────────────────── -->
+    <div class="reveal">
+      <h2 class="font-display text-3xl sm:text-4xl text-text-primary mb-1">The playlist</h2>
+      <p class="font-body text-sm text-text-secondary italic leading-relaxed mb-6 max-w-md">
+        "Ma playlist peut passer de trip-hop à metal en trois clics.
+        Les gens dans ma voiture ne savent jamais à quoi s'attendre."
+      </p>
+
+      <iframe
+        src={`https://open.spotify.com/embed/playlist/${config.spotify.playlistId}`}
+        width="100%"
+        height="152"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        title="Ma playlist"
+        style="border-radius:12px;"
+      ></iframe>
+
+      <div class="flex flex-wrap gap-2 mt-5">
+        {config.artists.map((artist) => (
+          <span class="font-mono text-xs text-text-secondary border border-text-secondary/25 px-3 py-1.5 rounded-full">
+            {artist}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- ── 3. Cinéma / Letterboxd ─────────────────────────────── -->
+    <div class="reveal">
+      <h2 class="font-display text-3xl sm:text-4xl text-text-primary mb-1">Letterboxd</h2>
+      <p class="font-body text-sm text-text-secondary italic leading-relaxed mb-6 max-w-md">
+        "Quelque part entre Kubrick et Cronenberg. Les classiques et l'horreur,
+        parce que les deux parlent de la même chose."
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {films.map((film) => (
+          <a
+            href={film.link || `https://letterboxd.com/${config.letterboxd.username}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group rounded-xl overflow-hidden bg-bg-secondary ring-1 ring-transparent hover:ring-accent/40 transition-all"
+          >
+            {film.image
+              ? (
+                <img
+                  src={film.image}
+                  alt={film.title}
+                  class="w-full aspect-[2/3] object-cover"
+                  loading="lazy"
+                />
+              )
+              : (
+                <div class="w-full aspect-[2/3] flex items-center justify-center text-3xl bg-bg-secondary">
+                  🎬
+                </div>
+              )
+            }
+            <div class="p-2.5">
+              <p class="font-body text-xs text-text-primary font-medium leading-tight line-clamp-2">{film.title}</p>
+              <p class="font-mono text-xs text-text-secondary mt-0.5">{film.year}</p>
+              {film.rating > 0 && (
+                <p class="text-xs text-accent mt-0.5 tracking-widest">{renderStars(film.rating)}</p>
+              )}
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <a
+        href={`https://letterboxd.com/${config.letterboxd.username}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 mt-5 font-mono text-xs text-text-secondary hover:text-accent transition-colors"
+      >
+        Voir le profil complet →
+      </a>
+    </div>
+
+    <!-- ── 4. Jeux ─────────────────────────────────────────────── -->
+    <div class="reveal">
+      <h2 class="font-display text-3xl sm:text-4xl text-text-primary mb-1">Souls-borne</h2>
+      <p class="font-body text-sm text-text-secondary italic leading-relaxed max-w-md">
+        "J'ai poncé les Souls. Demon's Souls, Dark Souls, Bloodborne, Elden Ring.
+        Surtout Bloodborne. Je pourrais en parler pendant des heures."
+      </p>
+    </div>
+
+    <!-- ── 5. Sport ────────────────────────────────────────────── -->
+    <div class="reveal">
+      <h2 class="font-display text-3xl sm:text-4xl text-text-primary mb-1">Movement</h2>
+      <p class="font-body text-sm text-text-secondary italic mb-4">
+        "Corps actif, tête qui tourne. Dans cet ordre."
+      </p>
+      <div class="flex flex-wrap gap-2">
+        {config.sports.map((sport) => (
+          <span class="font-mono text-xs text-accent border border-accent/40 px-4 py-2 rounded-full">
+            {sport}
+          </span>
+        ))}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Section footer -->
+  <p class="mt-20 text-center font-body text-sm text-text-secondary italic reveal">
+    ...and many more to find out later on.
+  </p>
+</section>
+
+<script>
+  const carousel = document.getElementById('cuisine-carousel');
+  const STEP = 304; // card width + gap
+
+  document.getElementById('cuisine-prev')?.addEventListener('click', () => {
+    carousel?.scrollBy({ left: -STEP, behavior: 'smooth' });
+  });
+  document.getElementById('cuisine-next')?.addEventListener('click', () => {
+    carousel?.scrollBy({ left: STEP, behavior: 'smooth' });
+  });
+</script>

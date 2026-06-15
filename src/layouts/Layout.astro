@@ -1,0 +1,73 @@
+---
+import { config } from '../../site.config';
+
+interface Props {
+  title?: string;
+}
+const { title = `${config.name} — Meet me IRL` } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={config.tagline} />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-bg-primary text-text-primary font-body antialiased">
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  /* Smooth scroll */
+  html { scroll-behavior: smooth; }
+
+  /* Scroll-reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* Hide carousel scrollbars */
+  .scroll-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .scroll-hide::-webkit-scrollbar { display: none; }
+
+  /* Custom accent scrollbar (non-carousel) */
+  ::-webkit-scrollbar       { width: 5px; }
+  ::-webkit-scrollbar-track { background: #1A1612; }
+  ::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 4px; }
+
+  /* Radio button visual trick — peer hack needs global scope */
+  input[type="radio"]:checked ~ .radio-dot {
+    background-color: #C9A96E;
+    border-color: #C9A96E;
+  }
+</style>

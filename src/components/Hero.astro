@@ -1,0 +1,40 @@
+---
+import { config } from '../../site.config';
+import { asset } from '../utils/asset';
+---
+
+<section
+  id="hero"
+  class="relative h-screen flex flex-col items-center justify-end pb-16 overflow-hidden bg-bg-secondary"
+>
+  <!-- Portrait (remplace public/images/hero/portrait.jpg) -->
+  <img
+    src={asset('/images/hero/portrait.jpg')}
+    alt={config.name}
+    aria-hidden="true"
+    class="absolute inset-0 w-full h-full object-cover object-center select-none"
+    draggable="false"
+  />
+
+  <!-- Dark gradient overlay — bottom-heavy so text is always readable -->
+  <div
+    class="absolute inset-0 pointer-events-none"
+    style="background: linear-gradient(to top, #1A1612 0%, rgba(26,22,18,0.60) 45%, rgba(26,22,18,0.12) 100%)"
+  ></div>
+
+  <!-- Content -->
+  <div class="relative z-10 text-center px-6 w-full max-w-lg">
+    <h1 class="font-display text-6xl sm:text-7xl md:text-8xl text-text-primary leading-none mb-4">
+      {config.name}
+    </h1>
+    <p class="font-body text-base sm:text-lg text-text-secondary italic mb-10 leading-relaxed">
+      &ldquo;{config.tagline}&rdquo;
+    </p>
+    <a
+      href="#lets-meet"
+      class="inline-flex items-center gap-2 bg-accent text-bg-primary font-body font-semibold px-8 py-4 rounded-full text-sm tracking-widest uppercase hover:brightness-110 active:scale-95 transition-all min-h-[44px]"
+    >
+      Meet me IRL&nbsp;↓
+    </a>
+  </div>
+</section>
